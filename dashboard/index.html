@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0907">
+<meta name="robots" content="noindex">
+<title>Viñas de Oro · Dashboard en vivo</title>
+<link rel="icon" href="../img/logo-vdo.png">
+<link rel="apple-touch-icon" href="../img/logo-vdo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="login" class="login">
+  <div class="lg-brands">
+    <img src="../img/logo-vdo.png" alt="Viñas de Oro" class="lg-vdo">
+    <span class="x">×</span>
+    <img src="../img/free-logo-blanco.png" alt="Free" class="lg-free">
+  </div>
+  <h1>Dashboard <em>en vivo</em></h1>
+  <p class="lg-sub">Activaciones, fotos, ventas e inventario de cada noche.</p>
+  <form id="lgForm" autocomplete="off">
+    <label>Usuario<input id="lgUser" required autocapitalize="none" spellcheck="false"></label>
+    <label>Contraseña<input id="lgPass" type="password" required></label>
+    <button type="submit">Ingresar</button>
+    <p id="lgErr" class="lg-err" role="alert"></p>
+  </form>
+  <p class="lg-demo">Versión demo con datos simulados.</p>
+</main>
+
+<!-- PANEL DE LA MARCA -->
+<div id="panel" class="app" hidden>
+  <header class="bar">
+    <div class="bar-brands"><img src="../img/logo-vdo.png" alt="Viñas de Oro"><span class="x">×</span><img src="../img/free-logo-blanco.png" alt="Free" class="bf"></div>
+    <button class="out" data-out>Salir</button>
+  </header>
+  <div class="live"><span class="dot"></span> En vivo · <span id="pDate">dom 17 ene 2027 · 23:40</span></div>
+
+  <section class="view" id="t-resumen">
+    <p class="k">Campaña acumulada</p>
+    <div class="kpis" id="kpis"></div>
+    <h2 id="todayTitle">Hoy domingo · 3 activaciones en vivo</h2>
+    <p class="sub" id="todaySub"></p>
+    <div id="today" class="today"></div>
+    <h3>Actividad en vivo</h3>
+    <ul id="feed" class="feed"></ul>
+  </section>
+
+  <section class="view" id="t-fotos" hidden>
+    <h2>Fotos de esta noche</h2>
+    <div id="photos" class="photos"></div>
+  </section>
+
+  <section class="view" id="t-stock" hidden>
+    <h2>Stock por local</h2>
+    <div id="stock"></div>
+    <h3>Almacén central Free</h3>
+    <div id="wh" class="wh"></div>
+  </section>
+
+  <section class="view" id="t-hist" hidden>
+    <h2>Activaciones realizadas</h2>
+    <div id="hist" class="hist"></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="on" data-t="resumen"><span>◎</span>Resumen</button>
+    <button data-t="fotos"><span>▣</span>Fotos</button>
+    <button data-t="stock"><span>▤</span>Stock</button>
+    <button data-t="hist"><span>☰</span>Historial</button>
+  </nav>
+</div>
+
+<!-- APP DEL SUPERVISOR -->
+<div id="sup" class="app supapp" hidden>
+  <header class="bar">
+    <div class="bar-brands"><img src="../img/logo-vdo.png" alt="Viñas de Oro"><span class="x">×</span><img src="../img/free-logo-blanco.png" alt="Free" class="bf"></div>
+    <button class="out" data-out>Salir</button>
+  </header>
+  <div class="sup-card">
+    <p class="hi">Hola, Rodrigo</p>
+    <p class="where">Supervisor · <b>Discoteca 1</b> · Asia</p>
+    <p class="check">✓ Check-in 22:02 · 2 anfitrionas A1 en punto</p>
+  </div>
+  <div class="acts">
+    <button data-act="venta">+ Venta<small>botella</small></button>
+    <button data-act="shot">+ Degustación<small>shot</small></button>
+    <button data-act="foto">Subir foto<small>evidencia</small></button>
+    <button data-act="contacto">+ Contacto<small>consumidor</small></button>
+  </div>
+  <h3>Stock en barra</h3>
+  <ul id="supStock" class="sstock"></ul>
+  <h3>Mis registros de hoy</h3>
+  <div id="supNums" class="tnums big"></div>
+  <p id="toast" class="toast"></p>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
